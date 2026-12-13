@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0A0A"/>
+  <path d="M180 420 L340 180 L370 180 L230 420 Z" fill="#C5A572" opacity="0.9"/>
+  <path d="M360 180 L520 420 L470 420 L340 230 Z" fill="#C5A572"/>
+  <path d="M380 280 L490 420 L445 420 L360 300 Z" fill="#9A7B45"/>
+  <text x="560" y="300" fill="#F4F1EC" font-family="Georgia, serif" font-size="72" letter-spacing="12">AUREX</text>
+  <text x="560" y="360" fill="#C5A572" font-family="Arial, sans-serif" font-size="28" letter-spacing="16">ADVISORS</text>
+</svg>

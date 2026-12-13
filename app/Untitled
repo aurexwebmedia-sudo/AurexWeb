@@ -1,0 +1,11 @@
+ReferenceError: process is not defined
+    at pageMeta (http://localhost:5173/app/lib/seo.ts:11:19)
+    at Module.meta (http://localhost:5173/app/routes/_marketing.$lang._index.tsx:15:10)
+    at Meta (http://localhost:5173/node_modules/.vite/deps/chunk-7U3KOOPT.js?v=095cce45:10355:72)
+    at Object.react_stack_bottom_frame (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:20259:20)
+    at renderWithHooks (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:5918:24)
+    at updateFunctionComponent (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:7763:21)
+    at beginWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:8843:20)
+    at runWithFiberInDEV (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:1133:72)
+    at performUnitOfWork (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:13598:98)
+    at workLoopSync (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=095cce45:13461:43)

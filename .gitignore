@@ -1,0 +1,13 @@
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars
+build
+.react-router
+.wrangler
+.vercel
+dist
+*.log
+.vite
