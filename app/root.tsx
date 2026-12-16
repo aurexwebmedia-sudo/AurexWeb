@@ -22,19 +22,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const maybeLang = pathname.split("/")[1];
   const lang = isLocale(maybeLang) ? maybeLang : "en";
   const dir = lang === "ar" ? "rtl" : "ltr";
+  const isAdmin = pathname.startsWith("/admin");
 
   return (
-    <html lang={lang} dir={dir}>
+    <html lang={lang} dir={dir} className={isAdmin ? undefined : "dark"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content={isAdmin ? "#f9f7f2" : "#0a0a0a"} />
         <Meta />
         <Links />
       </head>
       <body>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:rounded-sm focus:bg-gold focus:px-4 focus:py-2 focus:text-ink focus:outline-none"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:rounded-sm focus:bg-gold focus:px-4 focus:py-2 focus:text-surface-dark focus:outline-none"
         >
           Skip to content
         </a>
@@ -68,8 +70,8 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="mx-auto max-w-3xl px-5 py-24">
-      <h1 className="font-display text-5xl text-ink">{message}</h1>
-      <p className="mt-4 text-ink/65">{details}</p>
+      <h1 className="font-display text-5xl text-foreground">{message}</h1>
+      <p className="mt-4 text-foreground/65">{details}</p>
       {stack ? (
         <pre className="mt-6 overflow-x-auto rounded-sm bg-muted p-4 text-sm">
           <code>{stack}</code>

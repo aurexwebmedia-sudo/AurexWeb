@@ -8,14 +8,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-navy text-stone hover:bg-navy/90",
-        gold: "border-gold/70 bg-transparent text-gold hover:bg-gold hover:text-navy",
+        default: "bg-foreground text-background hover:opacity-90",
+        gold: "border-gold/70 bg-transparent text-gold hover:bg-gold hover:text-background",
         outline:
-          "border-border bg-transparent text-foreground hover:border-navy hover:bg-navy hover:text-stone",
+          "border-border bg-transparent text-foreground hover:border-gold hover:bg-foreground hover:text-background",
         ghost: "text-foreground hover:bg-muted",
         darkGold:
-          "border border-gold/60 bg-transparent text-gold hover:bg-gold hover:text-navy",
-        link: "text-navy underline-offset-4 hover:underline",
+          "border border-gold/60 bg-transparent text-gold hover:bg-gold hover:text-background",
+        link: "text-foreground underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-6",

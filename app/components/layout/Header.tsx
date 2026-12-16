@@ -21,7 +21,7 @@ export function Header({ locale }: { locale: Locale }) {
   const [scrolled, setScrolled] = useState(false);
   const isHome =
     location.pathname === `/${locale}` || location.pathname === `/${locale}/`;
-  const overDark = isHome && !scrolled;
+  const overHero = isHome && !scrolled;
 
   useEffect(() => {
     // On home, stay transparent over the full film scrub; flip only once
@@ -49,27 +49,20 @@ export function Header({ locale }: { locale: Locale }) {
   }, [location.pathname]);
 
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
-  const linkClass = cn(
-    "text-[0.72rem] font-medium tracking-[0.22em] uppercase transition-colors",
-    overDark
-      ? "text-stone/75 hover:text-gold"
-      : "text-ink/70 hover:text-ink",
-  );
+  const linkClass =
+    "text-[0.72rem] font-medium tracking-[0.22em] uppercase text-stone/75 transition-colors hover:text-gold";
 
   return (
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-300",
-        overDark
+        overHero
           ? "border-b border-transparent bg-transparent"
-          : "border-b border-border/80 bg-stone/90 backdrop-blur-md",
+          : "border-b border-white/10 bg-surface-dark/90 backdrop-blur-md",
       )}
     >
       <div className="mx-auto flex h-[var(--site-header-height)] w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
-        <Logo
-          to={localePath(locale)}
-          variant={overDark ? "light" : "dark"}
-        />
+        <Logo to={localePath(locale)} variant="light" />
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
           {navKeys.map((key) => (
@@ -90,12 +83,7 @@ export function Header({ locale }: { locale: Locale }) {
           </Link>
           <Link
             to={localePath(locale, "/contact")}
-            className={cn(
-              buttonVariants({
-                variant: overDark ? "darkGold" : "outline",
-                size: "sm",
-              }),
-            )}
+            className={cn(buttonVariants({ variant: "darkGold", size: "sm" }))}
           >
             {t(ui.cta.contact, locale)}
           </Link>
@@ -104,10 +92,7 @@ export function Header({ locale }: { locale: Locale }) {
         <button
           type="button"
           className={cn(
-            "inline-flex size-10 items-center justify-center rounded-sm border md:hidden",
-            overDark
-              ? "border-stone/25 text-stone"
-              : "border-border text-ink",
+            "inline-flex size-10 items-center justify-center rounded-sm border border-stone/25 text-stone md:hidden",
           )}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -120,10 +105,7 @@ export function Header({ locale }: { locale: Locale }) {
       {open ? (
         <div
           className={cn(
-            "border-t md:hidden",
-            overDark
-              ? "border-stone/10 bg-surface-dark"
-              : "border-border bg-stone",
+            "border-t border-stone/10 bg-surface-dark md:hidden",
           )}
         >
           <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
@@ -131,20 +113,14 @@ export function Header({ locale }: { locale: Locale }) {
               <Link
                 key={key}
                 to={localePath(locale, `/${key}`)}
-                className={cn(
-                  "py-3 text-sm tracking-[0.18em] uppercase",
-                  overDark ? "text-stone" : "text-ink",
-                )}
+                className="py-3 text-sm tracking-[0.18em] text-stone uppercase"
               >
                 {t(ui.nav[key], locale)}
               </Link>
             ))}
             <Link
               to={switchLocalePath(location.pathname, otherLocale)}
-              className={cn(
-                "py-3 text-sm tracking-[0.18em] uppercase",
-                overDark ? "text-gold" : "text-ink/70",
-              )}
+              className="py-3 text-sm tracking-[0.18em] text-gold uppercase"
             >
               {t(ui.language[otherLocale], locale)}
             </Link>

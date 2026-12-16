@@ -38,16 +38,15 @@ export default function ServiceDetail({ loaderData }: Route.ComponentProps) {
         <Reveal className="flex flex-col justify-center px-5 py-16 md:px-12 md:py-28 lg:px-20">
           <Link
             to={localePath(locale, "/services")}
-            className="text-xs tracking-[0.22em] text-navy/45 uppercase hover:text-navy"
+            className="text-xs tracking-[0.22em] text-foreground/45 uppercase hover:text-foreground"
           >
             {t(ui.cta.backToServices, locale)}
           </Link>
-          <p className="overline mt-10">{t(area.label, locale)}</p>
-          <div className="gold-rule-short mt-4" />
-          <h1 className="mt-8 font-display text-4xl text-navy md:text-5xl lg:text-6xl">
+          <p className="kicker mt-10">{t(area.label, locale)}</p>
+          <h1 className="mt-5 font-display text-4xl text-foreground md:text-5xl lg:text-6xl">
             {t(area.title, locale)}
           </h1>
-          <p className="mt-8 max-w-md text-base leading-relaxed text-navy/70">
+          <p className="mt-8 max-w-md text-base leading-relaxed text-foreground/70">
             {t(area.body, locale)}
           </p>
           <Link

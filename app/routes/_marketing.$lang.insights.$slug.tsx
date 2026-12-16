@@ -36,16 +36,15 @@ export default function InsightDetail({ loaderData }: Route.ComponentProps) {
         <Reveal>
           <Link
             to={localePath(locale, "/insights")}
-            className="text-xs tracking-[0.22em] text-ink/50 uppercase hover:text-ink"
+            className="text-xs tracking-[0.22em] text-foreground/50 uppercase hover:text-foreground"
           >
             {t(ui.cta.backToInsights, locale)}
           </Link>
-          <div className="gold-rule mt-8 w-16" />
-          <h1 className="mt-8 font-display text-4xl text-ink md:text-6xl">
+          <h1 className="mt-8 font-display text-4xl text-foreground md:text-6xl">
             {insight.title}
           </h1>
           {insight.publishedAt ? (
-            <p className="mt-4 text-sm text-ink/45">
+            <p className="mt-4 text-sm text-foreground/45">
               {new Date(insight.publishedAt).toLocaleDateString(
                 locale === "ar" ? "ar" : "en-GB",
                 { year: "numeric", month: "long", day: "numeric" },
@@ -53,7 +52,7 @@ export default function InsightDetail({ loaderData }: Route.ComponentProps) {
             </p>
           ) : null}
           <div
-            className="prose-aurex mt-10 space-y-4 text-base leading-relaxed text-ink/75 [&_a]:text-gold-deep [&_h2]:font-sans [&_h2]:font-semibold [&_h2]:text-3xl [&_h2]:text-ink [&_p]:mb-4"
+            className="prose-aurex mt-10 space-y-4 text-base leading-relaxed text-foreground/75 [&_a]:text-gold [&_h2]:font-sans [&_h2]:font-semibold [&_h2]:text-3xl [&_h2]:text-foreground [&_p]:mb-4"
             dangerouslySetInnerHTML={{ __html: insight.content }}
           />
         </Reveal>

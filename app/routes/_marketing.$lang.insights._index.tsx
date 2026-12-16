@@ -31,20 +31,19 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
     <div className="pt-[var(--site-header-height)]">
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <Reveal>
-          <p className="text-[0.7rem] tracking-[0.32em] text-ink/45 uppercase">
+          <p className="text-[0.7rem] tracking-[0.32em] text-foreground/45 uppercase">
             {t(ui.insights.title, locale)}
           </p>
-          <div className="gold-rule mt-5 w-16" />
-          <h1 className="mt-8 font-display text-4xl text-ink md:text-6xl">
+          <h1 className="mt-5 font-display text-4xl text-foreground md:text-6xl">
             {t(ui.insights.title, locale)}
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/65">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/65">
             {t(ui.insights.intro, locale)}
           </p>
         </Reveal>
 
         {insights.length === 0 ? (
-          <p className="mt-16 text-ink/55">{t(ui.insights.empty, locale)}</p>
+          <p className="mt-16 text-foreground/55">{t(ui.insights.empty, locale)}</p>
         ) : (
           <ul className="mt-16 divide-y divide-border">
             {insights.map((insight, index) => (
@@ -54,11 +53,11 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
                     to={localePath(locale, `/insights/${insight.slug}`)}
                     className="group block"
                   >
-                    <h2 className="font-sans font-semibold text-3xl text-ink transition-colors group-hover:text-gold-deep">
+                    <h2 className="font-sans font-semibold text-3xl text-foreground transition-colors group-hover:text-gold">
                       {insight.title}
                     </h2>
                     {insight.excerpt ? (
-                      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink/60 md:text-base">
+                      <p className="mt-3 max-w-3xl text-sm leading-relaxed text-foreground/60 md:text-base">
                         {insight.excerpt}
                       </p>
                     ) : null}

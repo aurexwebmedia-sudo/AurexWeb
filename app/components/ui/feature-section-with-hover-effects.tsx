@@ -5,7 +5,7 @@ import { cn } from "~/lib/utils";
 export type HoverFeature = {
   title: string;
   description: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   /** Optional step label, e.g. "02" */
   number?: string;
 };
@@ -103,23 +103,25 @@ function Feature({
       )}
 
       <div className="relative z-10 flex flex-col gap-3.5 md:gap-4">
-        <div className="flex items-center gap-3.5 text-gold">
-          {icon}
-          {number ? (
-            <p className="font-sans text-[0.68rem] font-medium leading-none tracking-[0.32em] text-gold uppercase">
-              {number}
-            </p>
-          ) : null}
-        </div>
+        {icon || number ? (
+          <div className="flex items-center gap-3.5 text-gold">
+            {icon}
+            {number ? (
+              <p className="font-sans text-[0.68rem] font-medium leading-none tracking-[0.32em] text-gold uppercase">
+                {number}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="relative pl-4 md:pl-5">
           <div className="absolute top-1 left-0 h-[1.15em] w-0.5 origin-center rounded-full bg-gold/40 transition-all duration-200 group-hover/feature:h-[1.45em] group-hover/feature:bg-gold" />
-          <h3 className="font-display text-base font-normal leading-[1.3] tracking-[0.08em] text-navy uppercase transition duration-200 group-hover/feature:translate-x-1 md:text-[1.05rem] md:leading-[1.25]">
+          <h3 className="font-display text-base font-normal leading-[1.3] tracking-[0.08em] text-foreground uppercase transition duration-200 group-hover/feature:translate-x-1 md:text-[1.05rem] md:leading-[1.25]">
             {title}
           </h3>
         </div>
 
-        <p className="max-w-[22rem] font-sans text-[0.8125rem] leading-[1.65] tracking-[0.01em] text-navy/65 md:text-sm md:leading-[1.6]">
+        <p className="max-w-[22rem] font-sans text-[0.8125rem] leading-[1.65] tracking-[0.01em] text-foreground/65 md:text-sm md:leading-[1.6]">
           {description}
         </p>
       </div>

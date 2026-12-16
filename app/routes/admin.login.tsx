@@ -50,7 +50,7 @@ export default function AdminLogin({ actionData }: Route.ComponentProps) {
         <p className="text-[0.7rem] tracking-[0.28em] text-gold uppercase">
           Aurex Advisors
         </p>
-        <h1 className="mt-3 font-sans font-semibold text-3xl">Admin sign in</h1>
+        <h1 className="mt-3 font-sans font-semibold text-3xl text-stone">Admin sign in</h1>
         <Form method="post" className="mt-8 space-y-4">
           <label className="block">
             <span className="text-xs tracking-[0.16em] text-stone/55 uppercase">

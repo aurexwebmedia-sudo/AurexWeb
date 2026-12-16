@@ -17,12 +17,11 @@ export function CapabilitiesSection({ locale }: { locale: Locale }) {
       <Reveal>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div>
-            <h2 className="font-sans font-semibold text-4xl text-navy md:text-5xl">
+            <h2 className="font-sans font-semibold text-4xl text-foreground md:text-5xl">
               {t(advisoryCapabilitiesIntro.title, locale)}
             </h2>
-            <div className="gold-rule-short mt-5" />
           </div>
-          <p className="max-w-sm font-sans text-base text-navy/65 md:text-right">
+          <p className="max-w-sm font-sans text-base text-foreground/65 md:text-right">
             {t(advisoryCapabilitiesIntro.subtitle, locale)}
           </p>
         </div>
@@ -35,7 +34,7 @@ export function CapabilitiesSection({ locale }: { locale: Locale }) {
 
       <Reveal className="mt-14 flex items-start gap-3 border-t border-border pt-8">
         <Shield className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
-        <p className="max-w-3xl font-sans text-sm leading-relaxed text-navy/60">
+        <p className="max-w-3xl font-sans text-sm leading-relaxed text-foreground/60">
           {t(licenseNote, locale)}
         </p>
       </Reveal>
@@ -67,10 +66,10 @@ function CapabilityColumn({
                 : "border-t border-border py-8 first:border-t-0"
             }
           >
-            <h3 className="font-sans font-semibold text-2xl text-navy">
+            <h3 className="font-sans font-semibold text-2xl text-foreground">
               {t(item.title, locale)}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-navy/65">
+            <p className="mt-3 text-sm leading-relaxed text-foreground/65">
               {t(item.body, locale)}
             </p>
           </article>

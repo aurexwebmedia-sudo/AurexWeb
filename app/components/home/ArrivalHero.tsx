@@ -135,7 +135,7 @@ const STILE = `
 
 .aurex-arrival .aa-segment {
   position: relative;
-  height: 620svh;
+  height: 500svh;
   background: var(--aa-base);
   isolation: isolate;
 }
@@ -318,7 +318,7 @@ const STILE = `
 .aurex-arrival [data-aa] { opacity: 0; }
 
 @media (max-width: 820px) {
-  .aurex-arrival .aa-segment { height: 460svh; }
+  .aurex-arrival .aa-segment { height: 370svh; }
   .aurex-arrival .aa-outro { height: 42svh; }
   .aurex-arrival .aa-opening { top: 46svh; left: 7vw; right: 7vw; }
   .aurex-arrival .aa-title { font-size: clamp(40px, 12vw, 72px); max-width: none; }

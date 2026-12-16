@@ -56,9 +56,9 @@ export function WorldMap({
     () =>
       map.getSVG({
         radius: 0.22,
-        color: "#1A2B4840",
+        color: "#f9f7f240",
         shape: "circle",
-        backgroundColor: "#F9F7F2",
+        backgroundColor: "#0a0a0a",
       }),
     [map],
   );
@@ -115,7 +115,7 @@ export function WorldMap({
   return (
     <div
       className={cn(
-        "relative aspect-[2/1] w-full overflow-hidden rounded-sm bg-stone font-sans md:aspect-[2.5/1] lg:aspect-[2/1]",
+        "relative aspect-[2/1] w-full overflow-hidden rounded-sm bg-background font-sans md:aspect-[2.5/1] lg:aspect-[2/1]",
         className,
       )}
     >
@@ -269,7 +269,7 @@ export function WorldMap({
                   <div className="flex h-full items-center justify-center">
                     <span
                       className={cn(
-                        "rounded-sm border border-gold/35 bg-stone/95 px-2 py-0.5 font-sans text-[0.68rem] font-medium tracking-[0.14em] text-navy uppercase shadow-sm",
+                        "rounded-sm border border-gold/35 bg-card/95 px-2 py-0.5 font-sans text-[0.68rem] font-medium tracking-[0.14em] text-stone uppercase shadow-sm",
                         labelClassName,
                       )}
                     >
@@ -288,7 +288,7 @@ export function WorldMap({
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 10 }}
-            className="absolute bottom-4 left-4 rounded-sm border border-gold/35 bg-stone/95 px-3 py-2 font-sans text-sm font-medium text-navy backdrop-blur-sm sm:hidden"
+            className="absolute bottom-4 left-4 rounded-sm border border-gold/35 bg-card/95 px-3 py-2 font-sans text-sm font-medium text-stone backdrop-blur-sm sm:hidden"
           >
             {hoveredLocation}
           </motion.div>

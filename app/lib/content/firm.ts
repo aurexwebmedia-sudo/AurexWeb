@@ -46,35 +46,30 @@ export const firmPrinciples = [
     body: {
       en: "Strategic judgement remains directly engaged throughout the advisory process, ensuring continuity of perspective, alignment of interests and accountability from initial assessment through execution.",
     } satisfies LocalizedString,
-    icon: "principal" as const,
   },
   {
     title: { en: "Confidentiality by Design" } satisfies LocalizedString,
     body: {
       en: "The firm operates under strict confidentiality protocols. Information is managed on a need-to-know basis, with discretion embedded throughout each stage of an engagement.",
     } satisfies LocalizedString,
-    icon: "lock" as const,
   },
   {
     title: { en: "Cross-Border Fluency" } satisfies LocalizedString,
     body: {
       en: "Experience across Gulf markets and international counterparties enables effective navigation of diverse commercial, regulatory and cultural environments.",
     } satisfies LocalizedString,
-    icon: "globe" as const,
   },
   {
     title: { en: "Clarity in Execution" } satisfies LocalizedString,
     body: {
       en: "Complex situations are approached through disciplined analysis, clear prioritisation and practical implementation pathways designed to support informed decision-making.",
     } satisfies LocalizedString,
-    icon: "target" as const,
   },
   {
     title: { en: "Built for the Long Term" } satisfies LocalizedString,
     body: {
       en: "The firm’s focus extends beyond individual transactions, with emphasis placed on enduring relationships, institutional credibility and sustainable outcomes.",
     } satisfies LocalizedString,
-    icon: "column" as const,
   },
 ] as const;
 

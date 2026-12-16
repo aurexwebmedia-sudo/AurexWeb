@@ -103,6 +103,37 @@
   --site-header-height: 4.5rem;
 }
 
+html.dark {
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #f9f7f2;
+  --card: #141414;
+  --card-foreground: #f9f7f2;
+  --popover: #141414;
+  --popover-foreground: #f9f7f2;
+  --primary: #f9f7f2;
+  --primary-foreground: #0a0a0a;
+  --secondary: #141414;
+  --secondary-foreground: #f9f7f2;
+  --muted: #141414;
+  --muted-foreground: rgba(249, 247, 242, 0.62);
+  --accent: #b5935b;
+  --accent-foreground: #0a0a0a;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #b5935b;
+  --color-navy: #f9f7f2;
+  --color-ink: #f9f7f2;
+  --color-navy-deep: #10182a;
+  --color-background: #0a0a0a;
+  --color-foreground: #f9f7f2;
+  --color-card: #141414;
+  --color-card-foreground: #f9f7f2;
+  --color-border: #2a2a2a;
+  --color-muted: #141414;
+  --color-muted-foreground: rgba(249, 247, 242, 0.62);
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -118,16 +149,22 @@
     min-height: 100dvh;
   }
 
+  html.dark body {
+    background-color: #0a0a0a;
+    background-image: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+    color: #f9f7f2;
+  }
+
   /* Trajan: all-caps display only — generous tracking, never body */
   h1 {
-    @apply font-display font-normal uppercase tracking-[0.14em] text-balance text-navy;
+    @apply font-display font-normal uppercase tracking-[0.14em] text-balance text-foreground;
   }
 
   /* Montserrat: section headers and interface hierarchy */
   h2,
   h3,
   h4 {
-    @apply font-sans font-semibold tracking-normal text-balance text-navy;
+    @apply font-sans font-semibold tracking-normal text-balance text-foreground;
   }
 
   ::selection {
@@ -140,23 +177,8 @@
     text-wrap: balance;
   }
 
-  .overline {
+  .kicker {
     @apply text-[0.68rem] font-medium tracking-[0.28em] text-gold uppercase;
-  }
-
-  .gold-rule {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      var(--color-gold),
-      color-mix(in srgb, var(--color-gold) 40%, transparent)
-    );
-  }
-
-  .gold-rule-short {
-    width: 2.5rem;
-    height: 2px;
-    background: var(--color-gold);
   }
 
   .grain {

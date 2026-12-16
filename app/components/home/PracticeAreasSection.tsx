@@ -14,16 +14,15 @@ export function PracticeAreasSection({ locale }: { locale: Locale }) {
     <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <Reveal>
         <div className="grid gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-end md:gap-12">
-          <h2 className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-navy md:text-6xl">
+          <h2 className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-foreground md:text-6xl">
             {t(practiceAreasIntro.title, locale)}
           </h2>
           <div className="max-w-xl md:justify-self-end md:text-right">
-            <p className="font-sans text-base leading-relaxed text-navy/70 md:text-lg">
+            <p className="font-sans text-base leading-relaxed text-foreground/70 md:text-lg">
               {t(practiceAreasIntro.subtitle, locale)}
             </p>
           </div>
         </div>
-        <div className="mt-10 h-px w-full bg-gold/45" />
       </Reveal>
 
       <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -31,7 +30,7 @@ export function PracticeAreasSection({ locale }: { locale: Locale }) {
           <Reveal key={area.slug} delayMs={index * 60}>
             <Link
               to={localePath(locale, `/services/${area.slug}`)}
-              className="group relative block aspect-[3/5] overflow-hidden rounded-sm bg-navy"
+              className="group relative block aspect-[3/5] overflow-hidden rounded-sm bg-surface-dark"
             >
               <img
                 src={area.image}
@@ -68,7 +67,6 @@ export function PracticeAreasSection({ locale }: { locale: Locale }) {
                 </h3>
               </div>
               <div className="absolute inset-x-0 bottom-0 p-5">
-                <div className="gold-rule-short mb-3 opacity-80 transition-opacity group-hover:opacity-100" />
                 <p className="font-sans text-sm leading-relaxed text-stone/75">
                   {t(area.summary, locale)}
                 </p>

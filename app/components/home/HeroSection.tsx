@@ -25,7 +25,6 @@ export function HeroSection({ locale }: { locale: Locale }) {
             variant="light"
             className="mb-10 pointer-events-none"
           />
-          <div className="gold-rule mb-8 w-24" />
           <h1 className="font-display text-4xl leading-[1.15] tracking-[0.14em] text-stone md:text-6xl lg:text-7xl">
             {t(ui.home.heroHeadline, locale)}
           </h1>

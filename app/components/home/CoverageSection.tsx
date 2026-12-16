@@ -45,20 +45,19 @@ const coverageDots: MapDot[] = [
 
 export function CoverageSection({ locale }: { locale: Locale }) {
   return (
-    <section className="border-y border-border/70 bg-stone">
+    <section className="border-y border-border/70 bg-background">
       <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
         <Reveal>
           <div className="grid gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-end md:gap-12">
-            <h2 className="font-display text-4xl font-normal leading-[1.05] uppercase tracking-[0.14em] text-navy md:text-6xl md:leading-[1.02]">
+            <h2 className="font-display text-4xl font-normal leading-[1.05] uppercase tracking-[0.14em] text-foreground md:text-6xl md:leading-[1.02]">
               {t(coverage.title, locale)}
             </h2>
             <div className="max-w-xl md:justify-self-end md:text-right">
-              <p className="font-sans text-base leading-[1.7] tracking-[0.01em] text-navy/70 md:text-lg md:leading-[1.65]">
+              <p className="font-sans text-base leading-[1.7] tracking-[0.01em] text-foreground/70 md:text-lg md:leading-[1.65]">
                 {t(coverage.subtitle, locale)}
               </p>
             </div>
           </div>
-          <div className="mt-10 h-px w-full bg-gold/45" />
         </Reveal>
 
         <div className="mt-8 grid gap-10 md:mt-10 md:grid-cols-[0.85fr_1.15fr] md:items-center md:gap-12">
@@ -69,7 +68,7 @@ export function CoverageSection({ locale }: { locale: Locale }) {
                   <span className="mt-1 font-sans text-[0.62rem] font-medium tracking-[0.28em] text-gold uppercase">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-sans text-base leading-relaxed text-navy/80 md:text-lg">
+                  <span className="font-sans text-base leading-relaxed text-foreground/80 md:text-lg">
                     {t(point, locale)}
                   </span>
                 </li>
@@ -84,7 +83,7 @@ export function CoverageSection({ locale }: { locale: Locale }) {
       </div>
 
       <div className="mt-12 border-t border-border/80 md:mt-16">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-5 text-[0.72rem] tracking-[0.22em] text-navy/70 uppercase md:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-5 text-[0.72rem] tracking-[0.22em] text-foreground/70 uppercase md:px-8">
           {coverage.cities.map((city, index) => (
             <span key={city} className="inline-flex items-center gap-6">
               {index > 0 ? (

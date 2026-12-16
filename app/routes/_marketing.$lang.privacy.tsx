@@ -25,11 +25,10 @@ export default function PrivacyPage({ loaderData }: Route.ComponentProps) {
   return (
     <div className="pt-[var(--site-header-height)]">
       <article className="mx-auto max-w-3xl px-5 py-20 md:px-8 md:py-28">
-        <h1 className="font-display text-4xl text-ink md:text-5xl">
+        <h1 className="font-display text-4xl text-foreground md:text-5xl">
           {t(ui.legal.privacy, locale)}
         </h1>
-        <div className="gold-rule mt-6 w-16" />
-        <div className="mt-10 space-y-4 text-sm leading-relaxed text-ink/70">
+        <div className="mt-8 space-y-4 text-sm leading-relaxed text-foreground/70">
           <p>
             {locale === "ar"
               ? `تحترم ${site.name} خصوصيتك. تُستخدم المعلومات المقدمة عبر نموذج التواصل فقط للرد على استفسارك وإدارة العلاقة المهنية.`

@@ -10,19 +10,19 @@ const PANEL_COUNT = firm.panels.length;
 
 export function FirmSection({ locale }: { locale: Locale }) {
   return (
-    <section className="border-b border-border/70 bg-stone">
+    <section className="border-b border-border/70 bg-background">
       <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
         <Reveal>
           <div className="grid gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-end md:gap-12">
-            <h2 className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-navy md:text-6xl">
+            <h2 className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-foreground md:text-6xl">
               {t(firm.title, locale)}
             </h2>
             <div className="max-w-xl md:justify-self-end md:text-right">
-              <p className="font-sans text-base leading-relaxed text-navy/70 md:text-lg">
+              <p className="font-sans text-base leading-relaxed text-foreground/70 md:text-lg">
                 {t(firm.body, locale)}{" "}
                 <Link
                   to={localePath(locale, "/about")}
-                  className="inline-flex items-center gap-1.5 font-medium text-gold-deep underline decoration-gold/50 underline-offset-4 transition-colors hover:text-navy hover:decoration-navy"
+                  className="inline-flex items-center gap-1.5 font-medium text-gold underline decoration-gold/50 underline-offset-4 transition-colors hover:text-stone hover:decoration-stone"
                 >
                   {t(ui.cta.learnMore, locale)}
                   <ArrowRight className="size-3.5" aria-hidden />
@@ -30,7 +30,6 @@ export function FirmSection({ locale }: { locale: Locale }) {
               </p>
             </div>
           </div>
-          <div className="mt-10 h-px w-full bg-gold/45" />
         </Reveal>
 
         <div
@@ -79,8 +78,7 @@ export function FirmSection({ locale }: { locale: Locale }) {
                   <h3 className="mt-1.5 font-display text-xl font-normal uppercase tracking-[0.14em] text-stone md:text-3xl">
                     {t(panel.title, locale)}
                   </h3>
-                  <div className="gold-rule-short mt-3 mb-3" />
-                  <p className="max-w-md font-sans text-sm leading-relaxed text-stone/75">
+                  <p className="mt-3 max-w-md font-sans text-sm leading-relaxed text-stone/75">
                     {t(panel.text, locale)}
                   </p>
                 </div>

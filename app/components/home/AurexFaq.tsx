@@ -19,6 +19,8 @@ export type AurexFaqProps = {
   className?: string;
 };
 
+const SHOW_MASCOT = false;
+
 const POSES = [
   "/images/faq/rest.jpg",
   "/images/faq/look.jpg",
@@ -49,20 +51,20 @@ function splitEmail(text: string, email: string) {
 
 const STILE = `
 .aurex-faq {
-  --af-navy: #1a2b48;
-  --af-cream: #f9f7f2;
-  --af-cream-deep: #efeae1;
+  --af-navy: #f9f7f2;
+  --af-cream: #0a0a0a;
+  --af-cream-deep: #111111;
   --af-bronze: #b5935b;
-  --af-muted: #5c6578;
-  --af-border: #ddd4c6;
+  --af-muted: rgba(249, 247, 242, 0.62);
+  --af-border: #2a2a2a;
   --af-serif: "Trajan Pro 3", "Cinzel", ui-serif, Georgia, serif;
   --af-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   position: relative;
   width: 100%;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 80% 60% at 18% 20%, rgba(181, 147, 91, 0.12), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 88% 80%, rgba(26, 43, 72, 0.08), transparent 50%),
+    radial-gradient(ellipse 80% 60% at 18% 20%, rgba(181, 147, 91, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 88% 80%, rgba(26, 43, 72, 0.22), transparent 50%),
     linear-gradient(180deg, var(--af-cream) 0%, var(--af-cream-deep) 100%);
   color: var(--af-navy);
   font-family: var(--af-sans);
@@ -101,13 +103,6 @@ const STILE = `
   color: var(--af-navy);
 }
 .aurex-faq .af-title .af-accent { color: var(--af-bronze); display: block; margin-top: 0.2em; }
-.aurex-faq .af-rule {
-  width: 2.5rem;
-  height: 2px;
-  margin-top: 1.5rem;
-  background: var(--af-bronze);
-}
-
 .aurex-faq .af-mascot-wrap {
   position: relative;
   margin-top: 2.5rem;
@@ -115,8 +110,8 @@ const STILE = `
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 2px;
-  background: var(--af-cream-deep);
-  box-shadow: 0 24px 48px -28px rgba(26, 43, 72, 0.35);
+  background: #141414;
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.7);
 }
 .aurex-faq .af-mascot {
   position: absolute;
@@ -163,15 +158,15 @@ const STILE = `
 .aurex-faq .af-item {
   border: 1px solid var(--af-border);
   border-radius: 2px;
-  background: rgba(253, 251, 247, 0.92);
+  background: rgba(20, 20, 20, 0.92);
   overflow: hidden;
   transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
 }
 .aurex-faq .af-item:hover { border-color: color-mix(in srgb, var(--af-bronze) 45%, var(--af-border)); }
 .aurex-faq .af-item.is-open {
   border-color: color-mix(in srgb, var(--af-bronze) 55%, var(--af-border));
-  background: #fdfbf7;
-  box-shadow: 0 12px 28px -20px rgba(26, 43, 72, 0.35);
+  background: #141414;
+  box-shadow: 0 12px 28px -20px rgba(0, 0, 0, 0.65);
 }
 .aurex-faq .af-q {
   all: unset;
@@ -354,28 +349,28 @@ export function AurexFaq({
             <span>{title[0]}</span>
             <span className="af-accent">{title[1]}</span>
           </h2>
-          <div className="af-rule" aria-hidden />
-
-          <div className="af-mascot-wrap" aria-hidden>
-            <div
-              className="af-bob"
-              data-b={bump ? (bump % 2 ? "a" : "b") : undefined}
-            >
-              {POSES.map((src, i) => (
-                <img
-                  key={src}
-                  className={cn("af-mascot", mood === i && "is-on")}
-                  src={src}
-                  alt=""
-                  width={720}
-                  height={960}
-                  draggable={false}
-                  loading={i === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                />
-              ))}
+          {SHOW_MASCOT ? (
+            <div className="af-mascot-wrap" aria-hidden>
+              <div
+                className="af-bob"
+                data-b={bump ? (bump % 2 ? "a" : "b") : undefined}
+              >
+                {POSES.map((src, i) => (
+                  <img
+                    key={src}
+                    className={cn("af-mascot", mood === i && "is-on")}
+                    src={src}
+                    alt=""
+                    width={720}
+                    height={960}
+                    draggable={false}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    decoding="async"
+                  />
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
 
         <ul

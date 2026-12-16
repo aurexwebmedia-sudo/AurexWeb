@@ -33,12 +33,11 @@ export default function ServicesIndex({ loaderData }: Route.ComponentProps) {
     <div className="pt-[var(--site-header-height)]">
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <Reveal>
-          <p className="overline">{t(ui.services.title, locale)}</p>
-          <div className="gold-rule-short mt-5" />
-          <h1 className="mt-8 max-w-3xl font-sans font-semibold text-4xl text-navy md:text-6xl">
+          <p className="kicker">{t(ui.services.title, locale)}</p>
+          <h1 className="mt-5 max-w-3xl font-sans font-semibold text-4xl text-foreground md:text-6xl">
             {t(practiceAreasIntro.title, locale)}
           </h1>
-          <p className="mt-6 max-w-2xl font-sans text-lg text-navy/65">
+          <p className="mt-6 max-w-2xl font-sans text-lg text-foreground/65">
             {t(practiceAreasIntro.subtitle, locale)}
           </p>
         </Reveal>
@@ -58,13 +57,12 @@ export default function ServicesIndex({ loaderData }: Route.ComponentProps) {
                     loading="lazy"
                   />
                 </div>
-                <div className="flex flex-col justify-center bg-[#fdfbf7] px-6 py-10 md:px-10">
-                  <p className="overline">{t(area.label, locale)}</p>
-                  <div className="gold-rule-short mt-4" />
-                  <h2 className="mt-6 font-sans font-semibold text-3xl text-navy md:text-4xl">
+                <div className="flex flex-col justify-center bg-card px-6 py-10 md:px-10">
+                  <p className="kicker">{t(area.label, locale)}</p>
+                  <h2 className="mt-4 font-sans font-semibold text-3xl text-foreground md:text-4xl">
                     {t(area.title, locale)}
                   </h2>
-                  <p className="mt-4 text-sm leading-relaxed text-navy/65 md:text-base">
+                  <p className="mt-4 text-sm leading-relaxed text-foreground/65 md:text-base">
                     {t(area.body, locale)}
                   </p>
                 </div>

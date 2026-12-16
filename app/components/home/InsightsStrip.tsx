@@ -15,19 +15,18 @@ export function InsightsStrip({
   if (insights.length === 0) return null;
 
   return (
-    <section className="border-t border-border/70 bg-[#faf8f5]">
+    <section className="border-t border-border/70 bg-card">
       <div className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-28">
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[0.7rem] tracking-[0.32em] text-ink/45 uppercase">
+              <p className="text-[0.7rem] tracking-[0.32em] text-foreground/45 uppercase">
                 {t(ui.home.insightsTitle, locale)}
               </p>
-              <div className="gold-rule mt-5 w-16" />
             </div>
             <Link
               to={localePath(locale, "/insights")}
-              className="text-xs tracking-[0.22em] text-ink/55 uppercase hover:text-ink"
+              className="text-xs tracking-[0.22em] text-foreground/55 uppercase hover:text-foreground"
             >
               {t(ui.cta.viewAllInsights, locale)}
             </Link>
@@ -42,15 +41,15 @@ export function InsightsStrip({
                   to={localePath(locale, `/insights/${insight.slug}`)}
                   className="group block"
                 >
-                  <p className="font-sans font-semibold text-2xl text-ink transition-colors group-hover:text-gold-deep">
+                  <p className="font-sans font-semibold text-2xl text-foreground transition-colors group-hover:text-gold">
                     {insight.title}
                   </p>
                   {insight.excerpt ? (
-                    <p className="mt-3 text-sm leading-relaxed text-ink/60">
+                    <p className="mt-3 text-sm leading-relaxed text-foreground/60">
                       {insight.excerpt}
                     </p>
                   ) : null}
-                  <span className="mt-4 inline-block text-xs tracking-[0.2em] text-gold-deep uppercase">
+                  <span className="mt-4 inline-block text-xs tracking-[0.2em] text-gold uppercase">
                     {t(ui.cta.readMore, locale)}
                   </span>
                 </Link>
