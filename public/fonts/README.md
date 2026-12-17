@@ -2,11 +2,12 @@
 
 ## Trajan Pro 3 (licensed)
 
-Place licensed Trajan Pro 3 web files here so the site can self-host them:
+Licensed Trajan Pro 3 Regular is self-hosted from this folder:
 
-- `TrajanPro3-Regular.woff2` (required)
-- `TrajanPro3-Regular.woff` (optional fallback)
+- `TrajanPro3-Regular.woff2` (primary web file)
+- `TrajanPro3-Regular.woff` (fallback)
+- `Trajan Pro 3 Regular.otf` (source file supplied for this site)
 
-Until these files are present, display headlines fall back to **Cinzel**, which is a Trajan-like Roman face used only as a temporary stand-in.
+Cinzel remains the fallback if Trajan cannot load. Arabic display copy still falls back to a system serif because this Trajan file has no Arabic glyphs.
 
 Montserrat is loaded from npm (`@fontsource/montserrat`) and does not need files in this folder.

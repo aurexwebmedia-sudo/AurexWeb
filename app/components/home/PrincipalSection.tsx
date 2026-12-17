@@ -12,7 +12,7 @@ export function PrincipalSection({ locale }: { locale: Locale }) {
               src={principal.image}
               alt={t(principal.imageAlt, locale)}
               className="aspect-[4/5] w-full object-cover object-top"
-              loading="eager"
+              loading="lazy"
               decoding="async"
             />
           </div>
@@ -27,8 +27,10 @@ export function PrincipalSection({ locale }: { locale: Locale }) {
         </Reveal>
 
         <Reveal delayMs={70} className="flex flex-col justify-center">
-          <p className="kicker">{t(principal.label, locale)}</p>
-          <div className="mt-5 space-y-5">
+          <h2 className="font-display text-3xl font-normal uppercase tracking-[0.14em] text-foreground md:text-5xl">
+            {t(principal.label, locale)}
+          </h2>
+          <div className="mt-6 space-y-5">
             {principal.paragraphs.map((paragraph) => (
               <p
                 key={paragraph.en}

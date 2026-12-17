@@ -3,6 +3,8 @@ import { z } from "zod";
 
 import { isDatabaseConfigured, prisma } from "~/lib/db.server";
 import { sendContactEmail } from "~/lib/email.server";
+import { ui } from "~/lib/i18n/ui";
+import { isLocale, t } from "~/lib/i18n/types";
 import {
   checkLeadRateLimit,
   isSilentBotLead,
@@ -20,12 +22,18 @@ export const contactSchema = z.object({
 
 export async function saveContactLead(formData: FormData, request: Request) {
   const raw = Object.fromEntries(formData);
+  const localeParam = String(raw.locale ?? "");
+  const locale = isLocale(localeParam) ? localeParam : "en";
   const parsed = contactSchema.safeParse(raw);
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) {
       const key = issue.path[0];
-      if (typeof key === "string") errors[key] = issue.message;
+      if (typeof key !== "string" || errors[key]) continue;
+      if (key === "name") errors[key] = t(ui.contact.nameError, locale);
+      else if (key === "email") errors[key] = t(ui.contact.emailError, locale);
+      else if (key === "message") errors[key] = t(ui.contact.messageError, locale);
+      else errors[key] = issue.message;
     }
     return data({ errors }, { status: 400 });
   }
@@ -42,7 +50,7 @@ export async function saveContactLead(formData: FormData, request: Request) {
 
   if (checkLeadRateLimit(request)) {
     return data(
-      { errors: { form: "Too many requests. Please try again later." } },
+      { errors: { form: t(ui.contact.rateLimited, locale) } },
       { status: 429 },
     );
   }
@@ -79,7 +87,7 @@ export async function saveContactLead(formData: FormData, request: Request) {
     return data(
       {
         errors: {
-          form: "Unable to submit. Please try again shortly.",
+          form: t(ui.contact.submitFailed, locale),
         },
       },
       { status: 500 },

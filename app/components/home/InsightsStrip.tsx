@@ -20,13 +20,11 @@ export function InsightsStrip({
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-[0.7rem] tracking-[0.32em] text-foreground/45 uppercase">
-                {t(ui.home.insightsTitle, locale)}
-              </p>
+              <p className="kicker">{t(ui.home.insightsTitle, locale)}</p>
             </div>
             <Link
               to={localePath(locale, "/insights")}
-              className="text-xs tracking-[0.22em] text-foreground/55 uppercase hover:text-foreground"
+              className="text-xs tracking-[0.22em] text-muted-foreground uppercase hover:text-foreground"
             >
               {t(ui.cta.viewAllInsights, locale)}
             </Link>
@@ -41,7 +39,7 @@ export function InsightsStrip({
                   to={localePath(locale, `/insights/${insight.slug}`)}
                   className="group block"
                 >
-                  <p className="font-sans font-semibold text-2xl text-foreground transition-colors group-hover:text-gold">
+                  <p className="font-display text-2xl font-normal uppercase tracking-[0.08em] text-foreground transition-colors group-hover:text-gold">
                     {insight.title}
                   </p>
                   {insight.excerpt ? (

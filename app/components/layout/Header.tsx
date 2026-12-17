@@ -15,6 +15,10 @@ import { cn } from "~/lib/utils";
 
 const navKeys = ["services", "about", "insights", "contact"] as const;
 
+function isCurrentPath(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
 export function Header({ locale }: { locale: Locale }) {
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -49,8 +53,11 @@ export function Header({ locale }: { locale: Locale }) {
   }, [location.pathname]);
 
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
-  const linkClass =
-    "text-[0.72rem] font-medium tracking-[0.22em] uppercase text-stone/75 transition-colors hover:text-gold";
+  const linkClass = (current: boolean) =>
+    cn(
+      "text-[0.72rem] font-medium tracking-[0.22em] uppercase transition-colors hover:text-gold",
+      current ? "text-gold" : "text-stone/75",
+    );
 
   return (
     <header
@@ -64,25 +71,38 @@ export function Header({ locale }: { locale: Locale }) {
       <div className="mx-auto flex h-[var(--site-header-height)] w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
         <Logo to={localePath(locale)} variant="light" />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Primary">
-          {navKeys.map((key) => (
-            <Link
-              key={key}
-              to={localePath(locale, `/${key}`)}
-              className={linkClass}
-            >
-              {t(ui.nav[key], locale)}
-            </Link>
-          ))}
+        <nav
+          className="hidden items-center gap-8 md:flex"
+          aria-label={t(ui.a11y.primaryNav, locale)}
+        >
+          {navKeys.map((key) => {
+            const href = localePath(locale, `/${key}`);
+            const current = isCurrentPath(location.pathname, href);
+            return (
+              <Link
+                key={key}
+                to={href}
+                aria-current={current ? "page" : undefined}
+                className={linkClass(current)}
+              >
+                {t(ui.nav[key], locale)}
+              </Link>
+            );
+          })}
           <Link
             to={switchLocalePath(location.pathname, otherLocale)}
-            className={linkClass}
+            className={linkClass(false)}
             hrefLang={otherLocale}
           >
             {t(ui.language[otherLocale], locale)}
           </Link>
           <Link
             to={localePath(locale, "/contact")}
+            aria-current={
+              isCurrentPath(location.pathname, localePath(locale, "/contact"))
+                ? "page"
+                : undefined
+            }
             className={cn(buttonVariants({ variant: "darkGold", size: "sm" }))}
           >
             {t(ui.cta.contact, locale)}
@@ -91,11 +111,10 @@ export function Header({ locale }: { locale: Locale }) {
 
         <button
           type="button"
-          className={cn(
-            "inline-flex size-10 items-center justify-center rounded-sm border border-stone/25 text-stone md:hidden",
-          )}
+          className="inline-flex size-11 items-center justify-center rounded-sm border border-stone/25 text-stone md:hidden"
           aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-controls="mobile-nav"
+          aria-label={open ? t(ui.a11y.closeMenu, locale) : t(ui.a11y.openMenu, locale)}
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
@@ -104,25 +123,44 @@ export function Header({ locale }: { locale: Locale }) {
 
       {open ? (
         <div
-          className={cn(
-            "border-t border-stone/10 bg-surface-dark md:hidden",
-          )}
+          id="mobile-nav"
+          className="border-t border-stone/10 bg-surface-dark md:hidden"
         >
-          <nav className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4">
-            {navKeys.map((key) => (
-              <Link
-                key={key}
-                to={localePath(locale, `/${key}`)}
-                className="py-3 text-sm tracking-[0.18em] text-stone uppercase"
-              >
-                {t(ui.nav[key], locale)}
-              </Link>
-            ))}
+          <nav
+            className="mx-auto flex max-w-7xl flex-col gap-1 px-5 py-4"
+            aria-label={t(ui.a11y.primaryNav, locale)}
+          >
+            {navKeys.map((key) => {
+              const href = localePath(locale, `/${key}`);
+              const current = isCurrentPath(location.pathname, href);
+              return (
+                <Link
+                  key={key}
+                  to={href}
+                  aria-current={current ? "page" : undefined}
+                  className={cn(
+                    "py-3 text-sm tracking-[0.18em] uppercase",
+                    current ? "text-gold" : "text-stone",
+                  )}
+                >
+                  {t(ui.nav[key], locale)}
+                </Link>
+              );
+            })}
             <Link
               to={switchLocalePath(location.pathname, otherLocale)}
               className="py-3 text-sm tracking-[0.18em] text-gold uppercase"
             >
               {t(ui.language[otherLocale], locale)}
+            </Link>
+            <Link
+              to={localePath(locale, "/contact")}
+              className={cn(
+                buttonVariants({ variant: "darkGold", size: "lg" }),
+                "mt-3 w-full",
+              )}
+            >
+              {t(ui.cta.contact, locale)}
             </Link>
           </nav>
         </div>

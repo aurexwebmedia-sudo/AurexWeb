@@ -38,7 +38,7 @@ export default function ServiceDetail({ loaderData }: Route.ComponentProps) {
         <Reveal className="flex flex-col justify-center px-5 py-16 md:px-12 md:py-28 lg:px-20">
           <Link
             to={localePath(locale, "/services")}
-            className="text-xs tracking-[0.22em] text-foreground/45 uppercase hover:text-foreground"
+            className="text-xs tracking-[0.22em] text-muted-foreground uppercase hover:text-foreground"
           >
             {t(ui.cta.backToServices, locale)}
           </Link>

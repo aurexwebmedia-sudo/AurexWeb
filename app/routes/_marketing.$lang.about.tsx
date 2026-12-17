@@ -30,7 +30,7 @@ export default function AboutPage({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="pt-[var(--site-header-height)]">
-      <FirmSection locale={locale} />
+      <FirmSection locale={locale} headingAs="h1" />
       <HowFirmWorksSection locale={locale} />
       <CapabilitiesSection locale={locale} />
       <CoverageSection locale={locale} />

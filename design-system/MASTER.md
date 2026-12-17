@@ -19,16 +19,17 @@ Editorial institutional / exaggerated minimalism. Dark `#0A0A0A` pages, cream ty
 | Soft rule | `#2A2A2A` | `--border` on public pages |
 
 ## Typography
-- **H1 / wordmarks / formal titles:** Trajan Pro 3 (all caps, generous tracking). Cinzel is the temporary web fallback until licensed Trajan files are in `public/fonts/`.
-- **H2 / subheads / body / captions / UI:** Montserrat — SemiBold/Bold for headers & CTAs, Regular for long-form.
+- **H1 / wordmarks / formal titles:** Trajan Pro 3 (all caps, generous tracking), self-hosted from `public/fonts/`. Cinzel is the fallback if Trajan cannot load.
+- **Section titles (H2) on marketing pages:** Trajan Pro 3 / Cinzel, all caps, generous tracking, same display role as H1.
+- **Subheads / body / captions / UI:** Montserrat — Regular for long-form; medium for navigation and kickers.
 - Overlines: Montserrat uppercase, wide tracking, bronze
 - Body line-height: ~1.65
 - Do not use Trajan for body copy or dense interfaces.
 
 ## Layout
-- Max width: `max-w-6xl`
+- Max width: `max-w-7xl`
 - Section padding: `py-20 md:py-28`
-- Headings stand without decorative rules or hairlines
+- Headings stand without decorative rules, hairlines, or oversized watermarks
 - No startup card grids in hero; practice areas may use image panels
 - Mobile: stack columns; 5-col principles → 1/2 col
 

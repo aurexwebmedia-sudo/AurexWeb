@@ -77,6 +77,7 @@ const NEVER = [2, 2] as const;
 const BEATS = {
   kicker: { enter: SHOWN, exit: [0.14, 0.2] },
   title: { enter: SHOWN, exit: [0.15, 0.22] },
+  openCta: { enter: SHOWN, exit: [0.15, 0.22] },
   note: { enter: [0.36, 0.42], exit: [0.54, 0.6] },
   closeKicker: { enter: [0.72, 0.78], exit: NEVER },
   closeTitle: { enter: [0.74, 0.8], exit: NEVER },
@@ -266,14 +267,12 @@ const STILE = `
 }
 
 .aurex-arrival .aa-opening {
-  left: 6vw;
-  right: 6vw;
+  inset-inline: 6vw;
   top: 28svh;
 }
 
 .aurex-arrival .aa-note {
-  left: 6vw;
-  right: 6vw;
+  inset-inline: 6vw;
   bottom: 14svh;
   max-width: 34rem;
   margin: 0;
@@ -287,8 +286,7 @@ const STILE = `
 }
 
 .aurex-arrival .aa-close {
-  left: 6vw;
-  right: 6vw;
+  inset-inline: 6vw;
   top: 30svh;
 }
 .aurex-arrival .aa-close .aa-title {
@@ -318,12 +316,44 @@ const STILE = `
 .aurex-arrival [data-aa] { opacity: 0; }
 
 @media (max-width: 820px) {
-  .aurex-arrival .aa-segment { height: 370svh; }
-  .aurex-arrival .aa-outro { height: 42svh; }
-  .aurex-arrival .aa-opening { top: 46svh; left: 7vw; right: 7vw; }
-  .aurex-arrival .aa-title { font-size: clamp(40px, 12vw, 72px); max-width: none; }
-  .aurex-arrival .aa-note { left: 7vw; right: 7vw; bottom: 12svh; font-size: 22px; }
-  .aurex-arrival .aa-close { top: 36svh; left: 7vw; right: 7vw; }
+  .aurex-arrival .aa-segment { height: 300svh; }
+  .aurex-arrival .aa-outro { height: 36svh; }
+  .aurex-arrival .aa-veil {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(10, 10, 10, 0.46) 0%,
+        rgba(10, 10, 10, 0.24) 18%,
+        rgba(10, 10, 10, 0) 38%
+      ),
+      linear-gradient(
+        to top,
+        rgba(10, 10, 10, 0.72) 0%,
+        rgba(10, 10, 10, 0.42) 24%,
+        rgba(10, 10, 10, 0) 52%
+      ),
+      linear-gradient(
+        to right,
+        rgba(10, 10, 10, 0.3) 0%,
+        rgba(10, 10, 10, 0) 36%
+      );
+  }
+  .aurex-arrival .aa-opening { top: 54svh; inset-inline: 7vw; }
+  .aurex-arrival .aa-kicker { font-size: 10px; letter-spacing: 0.26em; }
+  .aurex-arrival .aa-title {
+    font-size: clamp(32px, 9.2vw, 48px);
+    max-width: 14ch;
+    letter-spacing: 0.07em;
+    line-height: 1.2;
+  }
+  .aurex-arrival .aa-note {
+    inset-inline: 7vw;
+    bottom: 10svh;
+    font-size: clamp(15px, 4.2vw, 18px);
+    color: var(--aa-text-soft);
+  }
+  .aurex-arrival .aa-close { top: 42svh; inset-inline: 7vw; }
+  .aurex-arrival .aa-cta-wrap { margin-top: 1.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -348,7 +378,8 @@ const STILE = `
     max-width: 36rem;
   }
   .aurex-arrival .aa-note,
-  .aurex-arrival .aa-close-word { display: none; }
+  .aurex-arrival .aa-close-word,
+  .aurex-arrival .aa-close .aa-cta-wrap { display: none; }
   .aurex-arrival .aa-title { font-size: clamp(40px, 8vw, 80px); }
   .aurex-arrival .aa-cta-wrap { margin-top: 1.75rem; }
 }
@@ -483,6 +514,7 @@ export function ArrivalHero({ locale }: { locale: Locale }) {
 
       set("kicker", p, 12);
       set("title", p, 20);
+      set("openCta", p, 16);
       set("note", p, 16);
       set("closeKicker", p, 12);
       set("closeTitle", p, 18);
@@ -551,17 +583,15 @@ export function ArrivalHero({ locale }: { locale: Locale }) {
               <h1 className="aa-title" data-aa ref={hold("title")}>
                 <span className="aa-rein">{t(ui.home.heroHeadline, locale)}</span>
               </h1>
-              {calm ? (
-                <div className="aa-cta-wrap">
-                  <Link
-                    to={localePath(locale, "/contact")}
-                    className={cn(buttonVariants({ variant: "darkGold", size: "lg" }), "aa-cta")}
-                  >
-                    {t(ui.cta.contact, locale)}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                </div>
-              ) : null}
+              <div className="aa-cta-wrap" data-aa ref={hold("openCta")}>
+                <Link
+                  to={localePath(locale, "/contact")}
+                  className={cn(buttonVariants({ variant: "darkGold", size: "lg" }), "aa-cta")}
+                >
+                  {t(ui.cta.contact, locale)}
+                  <ArrowRight className="size-4" aria-hidden />
+                </Link>
+              </div>
             </div>
 
             <p className="aa-note" data-aa ref={hold("note")}>

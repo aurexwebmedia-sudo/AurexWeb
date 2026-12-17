@@ -51,9 +51,7 @@ export default function ContactPage({
     <div className="pt-[var(--site-header-height)]">
       <section className="mx-auto grid max-w-7xl gap-16 px-5 py-20 md:grid-cols-[1fr_1.1fr] md:px-8 md:py-28">
         <Reveal>
-          <p className="text-[0.7rem] tracking-[0.32em] text-foreground/45 uppercase">
-            {t(ui.contact.title, locale)}
-          </p>
+          <p className="kicker">{t(ui.contact.title, locale)}</p>
           <h1 className="mt-5 font-display text-4xl text-foreground md:text-6xl">
             {t(ui.contact.title, locale)}
           </h1>
@@ -64,53 +62,80 @@ export default function ContactPage({
 
         <Reveal delayMs={80}>
           {success ? (
-            <div className="rounded-sm border border-gold/40 bg-card p-8">
-              <p className="font-sans font-semibold text-2xl text-foreground">
+            <div
+              className="rounded-sm border border-gold/40 bg-card p-8"
+              role="status"
+              aria-live="polite"
+            >
+              <p className="font-display text-2xl uppercase tracking-[0.08em] text-foreground">
                 {t(ui.contact.success, locale)}
               </p>
             </div>
           ) : (
-            <Form method="post" className="space-y-5">
+            <Form method="post" className="space-y-5" noValidate>
               <LeadBotFields />
               <Field
                 label={t(ui.contact.name, locale)}
                 name="name"
+                autoComplete="name"
                 required
+                requiredLabel={t(ui.contact.required, locale)}
                 error={errors?.name}
               />
               <Field
                 label={t(ui.contact.email, locale)}
                 name="email"
                 type="email"
+                autoComplete="email"
                 required
+                requiredLabel={t(ui.contact.required, locale)}
                 error={errors?.email}
               />
               <Field
                 label={t(ui.contact.organisation, locale)}
                 name="organisation"
+                autoComplete="organization"
+                optionalLabel={t(ui.contact.optional, locale)}
                 error={errors?.organisation}
               />
-              <label className="block">
-                <span className="text-xs tracking-[0.18em] text-foreground/55 uppercase">
+              <label className="block" htmlFor="contact-message">
+                <span className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
                   {t(ui.contact.message, locale)}
+                  <span className="ms-2 text-gold">
+                    {t(ui.contact.required, locale)}
+                  </span>
                 </span>
                 <textarea
+                  id="contact-message"
                   name="message"
                   required
                   rows={6}
-                  className="mt-2 w-full rounded-sm border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-gold"
+                  aria-required="true"
+                  aria-invalid={errors?.message ? true : undefined}
+                  aria-describedby={
+                    errors?.message ? "contact-message-error" : undefined
+                  }
+                  className="mt-2 w-full rounded-sm border border-border bg-card px-4 py-3 text-base text-foreground outline-none focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/50"
                 />
                 {errors?.message ? (
-                  <span className="mt-1 block text-xs text-destructive">
+                  <span
+                    id="contact-message-error"
+                    className="mt-1 block text-xs text-destructive"
+                    role="alert"
+                  >
                     {errors.message}
                   </span>
                 ) : null}
               </label>
               {errors?.form ? (
-                <p className="text-sm text-destructive">{errors.form}</p>
+                <p className="text-sm text-destructive" role="alert">
+                  {errors.form}
+                </p>
               ) : null}
               <Button type="submit" disabled={submitting} variant="default" size="lg">
-                {t(ui.cta.sendMessage, locale)}
+                {submitting
+                  ? t(ui.cta.sending, locale)
+                  : t(ui.cta.sendMessage, locale)}
               </Button>
             </Form>
           )}
@@ -126,28 +151,50 @@ function Field({
   label,
   name,
   type = "text",
+  autoComplete,
   required,
+  requiredLabel,
+  optionalLabel,
   error,
 }: {
   label: string;
   name: string;
   type?: string;
+  autoComplete?: string;
   required?: boolean;
+  requiredLabel?: string;
+  optionalLabel?: string;
   error?: string;
 }) {
+  const id = `contact-${name}`;
+  const errorId = `${id}-error`;
+
   return (
-    <label className="block">
-      <span className="text-xs tracking-[0.18em] text-foreground/55 uppercase">
+    <label className="block" htmlFor={id}>
+      <span className="text-xs tracking-[0.18em] text-muted-foreground uppercase">
         {label}
+        {required && requiredLabel ? (
+          <span className="ms-2 text-gold">{requiredLabel}</span>
+        ) : null}
+        {!required && optionalLabel ? (
+          <span className="ms-2 text-muted-foreground">{optionalLabel}</span>
+        ) : null}
       </span>
       <input
+        id={id}
         name={name}
         type={type}
+        autoComplete={autoComplete}
         required={required}
-        className="mt-2 w-full rounded-sm border border-border bg-card px-4 py-3 text-sm text-foreground outline-none focus:border-gold"
+        aria-required={required ? true : undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? errorId : undefined}
+        className="mt-2 w-full rounded-sm border border-border bg-card px-4 py-3 text-base text-foreground outline-none focus-visible:border-gold focus-visible:ring-2 focus-visible:ring-gold/50"
       />
       {error ? (
-        <span className="mt-1 block text-xs text-destructive">{error}</span>
+        <span id={errorId} className="mt-1 block text-xs text-destructive" role="alert">
+          {error}
+        </span>
       ) : null}
     </label>
   );

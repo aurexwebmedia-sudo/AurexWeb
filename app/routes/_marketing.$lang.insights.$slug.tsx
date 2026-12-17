@@ -36,7 +36,7 @@ export default function InsightDetail({ loaderData }: Route.ComponentProps) {
         <Reveal>
           <Link
             to={localePath(locale, "/insights")}
-            className="text-xs tracking-[0.22em] text-foreground/50 uppercase hover:text-foreground"
+            className="text-xs tracking-[0.22em] text-muted-foreground uppercase hover:text-foreground"
           >
             {t(ui.cta.backToInsights, locale)}
           </Link>
@@ -44,7 +44,7 @@ export default function InsightDetail({ loaderData }: Route.ComponentProps) {
             {insight.title}
           </h1>
           {insight.publishedAt ? (
-            <p className="mt-4 text-sm text-foreground/45">
+            <p className="mt-4 text-sm text-muted-foreground">
               {new Date(insight.publishedAt).toLocaleDateString(
                 locale === "ar" ? "ar" : "en-GB",
                 { year: "numeric", month: "long", day: "numeric" },

@@ -17,6 +17,7 @@ const ui = {
     view: { en: "View", ar: "عرض" },
     viewAllInsights: { en: "View all insights", ar: "عرض كل الرؤى" },
     sendMessage: { en: "Send message", ar: "إرسال الرسالة" },
+    sending: { en: "Sending…", ar: "جارٍ الإرسال…" },
     backToServices: { en: "All practice areas", ar: "كل مجالات الممارسة" },
     backToInsights: { en: "All insights", ar: "كل الرؤى" },
   },
@@ -66,8 +67,12 @@ const ui = {
       ar: "وجهات نظر حول الأسواق والاستراتيجية وخلق القيمة على المدى الطويل.",
     },
     empty: {
-      en: "Insights will appear here soon.",
-      ar: "ستظهر الرؤى هنا قريباً.",
+      en: "New perspectives are in preparation.",
+      ar: "وجهات النظر الجديدة قيد الإعداد.",
+    },
+    emptySupport: {
+      en: "Until then, share your objectives and we will respond with discretion.",
+      ar: "حتى ذلك الحين، شاركنا أهدافك وسنرد بسرية.",
     },
   },
   contact: {
@@ -83,6 +88,28 @@ const ui = {
     success: {
       en: "Thank you. Your message has been received.",
       ar: "شكراً لك. تم استلام رسالتك.",
+    },
+    required: { en: "Required", ar: "مطلوب" },
+    optional: { en: "Optional", ar: "اختياري" },
+    nameError: {
+      en: "Enter your name.",
+      ar: "يرجى إدخال الاسم.",
+    },
+    emailError: {
+      en: "Enter a valid email address.",
+      ar: "يرجى إدخال بريد إلكتروني صالح.",
+    },
+    messageError: {
+      en: "Enter a short message about your objectives.",
+      ar: "يرجى كتابة رسالة موجزة عن أهدافك.",
+    },
+    rateLimited: {
+      en: "Too many requests. Please try again later.",
+      ar: "طلبات كثيرة جداً. يرجى المحاولة لاحقاً.",
+    },
+    submitFailed: {
+      en: "Unable to submit. Please try again shortly.",
+      ar: "تعذر الإرسال. يرجى المحاولة بعد قليل.",
     },
   },
   legal: {
@@ -104,6 +131,12 @@ const ui = {
   language: {
     en: { en: "English", ar: "English" },
     ar: { en: "العربية", ar: "العربية" },
+  },
+  a11y: {
+    primaryNav: { en: "Primary", ar: "التنقل الرئيسي" },
+    openMenu: { en: "Open menu", ar: "فتح القائمة" },
+    closeMenu: { en: "Close menu", ar: "إغلاق القائمة" },
+    skipToContent: { en: "Skip to content", ar: "تخطي إلى المحتوى" },
   },
 } as const satisfies Record<string, Record<string, LocalizedString>>;
 

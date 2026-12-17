@@ -8,15 +8,22 @@ import { localePath, t, type Locale } from "~/lib/i18n/types";
 
 const PANEL_COUNT = firm.panels.length;
 
-export function FirmSection({ locale }: { locale: Locale }) {
+export function FirmSection({
+  locale,
+  headingAs = "h2",
+}: {
+  locale: Locale;
+  headingAs?: "h1" | "h2";
+}) {
+  const Heading = headingAs;
   return (
     <section className="border-b border-border/70 bg-background">
       <div className="mx-auto max-w-7xl px-5 pt-20 md:px-8 md:pt-28">
         <Reveal>
           <div className="grid gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-end md:gap-12">
-            <h2 className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-foreground md:text-6xl">
+            <Heading className="font-display text-4xl font-normal uppercase tracking-[0.12em] text-foreground md:text-6xl">
               {t(firm.title, locale)}
-            </h2>
+            </Heading>
             <div className="max-w-xl md:justify-self-end md:text-right">
               <p className="font-sans text-base leading-relaxed text-foreground/70 md:text-lg">
                 {t(firm.body, locale)}{" "}

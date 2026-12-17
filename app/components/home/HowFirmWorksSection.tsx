@@ -44,20 +44,13 @@ export function HowFirmWorksSection({ locale }: { locale: Locale }) {
                   `,
                 }}
               />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute -right-4 -bottom-8 font-display text-[9rem] leading-none text-stone/[0.06] select-none md:text-[12rem]"
-              >
-                01
-              </span>
-
               <div className="relative z-10 flex max-w-md flex-col gap-5 md:gap-6">
                 <p className="font-sans text-[0.68rem] font-medium leading-none tracking-[0.32em] text-gold uppercase">
                   01
                 </p>
 
                 <div>
-                  <h3 className="font-display text-[1.65rem] font-normal leading-[1.15] whitespace-nowrap uppercase tracking-[0.12em] text-stone md:text-3xl lg:text-[2.15rem]">
+                  <h3 className="font-display text-[1.65rem] font-normal leading-[1.15] uppercase tracking-[0.12em] text-stone md:text-3xl lg:text-[2.15rem]">
                     {t(lead.title, locale)}
                   </h3>
                 </div>
@@ -66,15 +59,6 @@ export function HowFirmWorksSection({ locale }: { locale: Locale }) {
                   {t(lead.body, locale)}
                 </p>
               </div>
-
-              <span
-                aria-hidden
-                className="pointer-events-none absolute top-5 right-5 size-8 border-t border-r border-gold/40 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 md:top-7 md:right-7"
-              />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute bottom-5 left-5 size-8 border-b border-l border-gold/40 transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 md:bottom-7 md:left-7"
-              />
             </article>
           </Reveal>
 

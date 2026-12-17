@@ -84,12 +84,12 @@ export function CoverageSection({ locale }: { locale: Locale }) {
 
       <div className="mt-12 border-t border-border/80 md:mt-16">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 py-5 text-[0.72rem] tracking-[0.22em] text-foreground/70 uppercase md:px-8">
-          {coverage.cities.map((city, index) => (
-            <span key={city} className="inline-flex items-center gap-6">
+          {coverage.cityLabels.map((city, index) => (
+            <span key={city.en} className="inline-flex items-center gap-6">
               {index > 0 ? (
                 <span className="hidden h-3 w-px bg-border md:inline-block" />
               ) : null}
-              {city}
+              {t(city, locale)}
             </span>
           ))}
         </div>

@@ -31,9 +31,7 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
     <div className="pt-[var(--site-header-height)]">
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <Reveal>
-          <p className="text-[0.7rem] tracking-[0.32em] text-foreground/45 uppercase">
-            {t(ui.insights.title, locale)}
-          </p>
+          <p className="kicker">{t(ui.insights.title, locale)}</p>
           <h1 className="mt-5 font-display text-4xl text-foreground md:text-6xl">
             {t(ui.insights.title, locale)}
           </h1>
@@ -43,7 +41,20 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
         </Reveal>
 
         {insights.length === 0 ? (
-          <p className="mt-16 text-foreground/55">{t(ui.insights.empty, locale)}</p>
+          <div className="mt-16 max-w-xl border border-border/80 bg-card px-6 py-10 md:px-8">
+            <p className="font-display text-2xl font-normal uppercase tracking-[0.08em] text-foreground">
+              {t(ui.insights.empty, locale)}
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-foreground/65">
+              {t(ui.insights.emptySupport, locale)}
+            </p>
+            <Link
+              to={localePath(locale, "/contact")}
+              className="mt-8 inline-block text-xs tracking-[0.22em] text-gold uppercase hover:text-foreground"
+            >
+              {t(ui.cta.contact, locale)}
+            </Link>
+          </div>
         ) : (
           <ul className="mt-16 divide-y divide-border">
             {insights.map((insight, index) => (
@@ -53,7 +64,7 @@ export default function InsightsIndex({ loaderData }: Route.ComponentProps) {
                     to={localePath(locale, `/insights/${insight.slug}`)}
                     className="group block"
                   >
-                    <h2 className="font-sans font-semibold text-3xl text-foreground transition-colors group-hover:text-gold">
+                    <h2 className="font-display text-3xl font-normal uppercase tracking-[0.08em] text-foreground transition-colors group-hover:text-gold">
                       {insight.title}
                     </h2>
                     {insight.excerpt ? (

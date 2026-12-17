@@ -15,15 +15,15 @@ export function CapabilitiesSection({ locale }: { locale: Locale }) {
   return (
     <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
       <Reveal>
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 className="font-sans font-semibold text-4xl text-foreground md:text-5xl">
-              {t(advisoryCapabilitiesIntro.title, locale)}
-            </h2>
+        <div className="grid gap-8 md:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] md:items-end md:gap-12">
+          <h2 className="font-display text-4xl font-normal leading-[1.05] uppercase tracking-[0.14em] text-foreground md:text-6xl md:leading-[1.02]">
+            {t(advisoryCapabilitiesIntro.title, locale)}
+          </h2>
+          <div className="max-w-xl md:justify-self-end md:text-right">
+            <p className="font-sans text-base leading-[1.7] tracking-[0.01em] text-foreground/70 md:text-lg md:leading-[1.65]">
+              {t(advisoryCapabilitiesIntro.subtitle, locale)}
+            </p>
           </div>
-          <p className="max-w-sm font-sans text-base text-foreground/65 md:text-right">
-            {t(advisoryCapabilitiesIntro.subtitle, locale)}
-          </p>
         </div>
       </Reveal>
 
@@ -66,10 +66,10 @@ function CapabilityColumn({
                 : "border-t border-border py-8 first:border-t-0"
             }
           >
-            <h3 className="font-sans font-semibold text-2xl text-foreground">
+            <h3 className="font-display text-xl font-normal uppercase leading-snug tracking-[0.08em] text-foreground md:text-2xl">
               {t(item.title, locale)}
             </h3>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/65">
+            <p className="mt-3 font-sans text-sm leading-[1.65] tracking-[0.01em] text-foreground/65">
               {t(item.body, locale)}
             </p>
           </article>

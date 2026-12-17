@@ -9,15 +9,16 @@
 @import "@fontsource/cinzel/600.css";
 @import "./styles/animations.css";
 
-/* Licensed Trajan Pro 3 — drop files in public/fonts (see README there). */
+/* Licensed Trajan Pro 3 — self-hosted from public/fonts. */
 @font-face {
   font-family: "Trajan Pro 3";
   src:
     local("Trajan Pro 3"),
     local("TrajanPro3-Regular"),
     url("/fonts/TrajanPro3-Regular.woff2") format("woff2"),
-    url("/fonts/TrajanPro3-Regular.woff") format("woff");
-  font-weight: 400 700;
+    url("/fonts/TrajanPro3-Regular.woff") format("woff"),
+    url("/fonts/Trajan%20Pro%203%20Regular.otf") format("truetype");
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -27,7 +28,7 @@
 @theme inline {
   /* Body, H2, captions, UI — Montserrat */
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  /* H1 / wordmarks / formal titles — Trajan Pro 3 (Cinzel until licensed files land) */
+  /* H1 / wordmarks / formal titles — Trajan Pro 3, Cinzel fallback */
   --font-display: "Trajan Pro 3", "Cinzel", ui-serif, Georgia, serif;
   --font-heading: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --color-navy: #1a2b48;

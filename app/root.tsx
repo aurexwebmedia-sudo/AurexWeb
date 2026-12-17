@@ -15,6 +15,13 @@ import "./app.css";
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+  {
+    rel: "preload",
+    href: "/fonts/TrajanPro3-Regular.woff2",
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -38,7 +45,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:rounded-sm focus:bg-gold focus:px-4 focus:py-2 focus:text-surface-dark focus:outline-none"
         >
-          Skip to content
+          {lang === "ar" ? "تخطي إلى المحتوى" : "Skip to content"}
         </a>
         {children}
         <ScrollRestoration />

@@ -34,7 +34,7 @@ export default function ServicesIndex({ loaderData }: Route.ComponentProps) {
       <section className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
         <Reveal>
           <p className="kicker">{t(ui.services.title, locale)}</p>
-          <h1 className="mt-5 max-w-3xl font-sans font-semibold text-4xl text-foreground md:text-6xl">
+          <h1 className="mt-5 max-w-3xl font-display text-4xl font-normal uppercase tracking-[0.12em] text-foreground md:text-6xl">
             {t(practiceAreasIntro.title, locale)}
           </h1>
           <p className="mt-6 max-w-2xl font-sans text-lg text-foreground/65">
@@ -59,7 +59,7 @@ export default function ServicesIndex({ loaderData }: Route.ComponentProps) {
                 </div>
                 <div className="flex flex-col justify-center bg-card px-6 py-10 md:px-10">
                   <p className="kicker">{t(area.label, locale)}</p>
-                  <h2 className="mt-4 font-sans font-semibold text-3xl text-foreground md:text-4xl">
+                  <h2 className="mt-4 font-display text-3xl font-normal uppercase tracking-[0.08em] text-foreground md:text-4xl">
                     {t(area.title, locale)}
                   </h2>
                   <p className="mt-4 text-sm leading-relaxed text-foreground/65 md:text-base">
